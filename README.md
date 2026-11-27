@@ -1,6 +1,6 @@
 # Lembreme
 
-Lembretes no desktop (Windows) com aviso no canto da tela. Electron, mesma família visual do Kino e do Strata.
+Lembretes no desktop (Windows) com aviso no canto da tela. Tauri (Rust + WebView2), mesma família visual do Kino e do Strata.
 
 *Desktop reminders for Windows with a corner notification. The interface is in Brazilian Portuguese.*
 
@@ -21,7 +21,7 @@ Instalador em [Releases](https://github.com/mateusvpassos/lembreme/releases) (`L
 
 ## Privacidade
 
-O Lembreme funciona offline: não tem conta, não envia nada pela internet e não coleta dados de uso. Os lembretes ficam só no seu computador, em `%APPDATA%\Lembreme\lembretes.json` (a versão Python antiga, `lembreme.db`, é migrada automaticamente). Para apagar tudo, desinstale e remova essa pasta. Se o arquivo estiver corrompido, o app guarda uma cópia (`lembretes.json.corrompido-*`) antes de começar uma lista nova.
+O Lembreme funciona offline: não tem conta, não envia nada pela internet e não coleta dados de uso. Os lembretes ficam só no seu computador, em `%APPDATA%\Lembreme\lembretes.json`. Para apagar tudo, desinstale e remova essa pasta. Se o arquivo estiver corrompido, o app guarda uma cópia (`lembretes.json.corrompido-*`) antes de começar uma lista nova.
 
 Na primeira execução do app instalado, a opção **Iniciar com o Windows** fica ligada (atalho na pasta Inicializar). Ela pode ser desligada pelo menu da bandeja.
 
@@ -29,20 +29,22 @@ Na primeira execução do app instalado, a opção **Iniciar com o Windows** fic
 `Enter` salva · `Esc` cancela edição · `Ctrl+N` novo · `Delete` exclui o item focado
 
 ## Rodar
+Precisa de Rust (`rustup`) e da CLI do Tauri (`cargo install tauri-cli --version "^2" --locked`). Não usa npm: a interface é HTML/CSS/JS puro em `renderer/`.
 ```bash
-npm install
-npm start
+cd src-tauri
+cargo tauri dev
 ```
 
 ## Gerar instalador
 ```bash
-npm run dist
+cd src-tauri
+cargo tauri build
 ```
-Saída em `dist/Lembreme-Setup-<versão>.exe`. Usa o Electron do `node_modules` (`electronDist`), sem baixar do GitHub. Log em `%APPDATA%\Lembreme\lembreme.log`.
+Saída em `src-tauri/target/release/bundle/nsis/`. Log em `%APPDATA%\Lembreme\lembreme.log`.
 
-Ícone: `assets/icon.svg` → `npm run icon` gera `renderer/icon.png`. Testes: `npm test`.
+Ícones: `cargo tauri icon renderer/icon.png -o src-tauri/icons` (apague as pastas `android/` e `ios/` geradas). Testes: `cargo test --manifest-path src-tauri/Cargo.toml`.
 
-Publicar uma versão: anote as mudanças em [CHANGELOG.md](CHANGELOG.md), suba a versão no `package.json` e crie a tag (`git tag v0.3.2 && git push origin v0.3.2`). O workflow `release.yml` confere que os três batem, roda os testes, gera o instalador e cria a Release com as notas do CHANGELOG.
+Publicar uma versão: anote as mudanças em [CHANGELOG.md](CHANGELOG.md), suba a versão em `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml` e crie a tag (`git tag v0.4.0 && git push origin v0.4.0`). O workflow `release.yml` confere que os três batem, roda os testes, gera o instalador e cria a Release com as notas do CHANGELOG.
 
 ## Contribuir e segurança
 

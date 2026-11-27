@@ -4,6 +4,13 @@ Mudanças de cada versão do Lembreme. Formato baseado em [Keep a Changelog](htt
 
 ## [Não lançado]
 
+### Mudado
+- O app saiu do Electron e passou para **Tauri** (Rust + WebView2 do Windows): instalador e uso de memória bem menores. Lembretes, configurações e a caixa de entrada continuam em `%APPDATA%\Lembreme`, sem migração.
+- Botões de minimizar, maximizar e fechar desenhados pelo próprio app (a janela não tem moldura).
+
+### Removido
+- Importação automática da primeira versão (Python, `lembreme.db`).
+
 ## [0.3.3] - 2026-10-29
 
 ### Adicionado

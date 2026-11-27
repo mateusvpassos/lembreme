@@ -85,6 +85,16 @@ kbd {
   -webkit-app-region: drag;
   border-bottom: 1px solid var(--border);
 }
+/* botões da janela (Tauri, sem moldura) */
+#win-ctl { position: absolute; top: 0; right: 0; display: flex; height: 40px; }
+#win-ctl button {
+  width: 46px; height: 40px; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--muted); box-shadow: none;
+}
+#win-ctl button:hover { background: var(--surface-hover); color: var(--text); }
+#win-ctl button:active { transform: none; }
+#win-ctl button.close:hover { background: #e81123; color: #fff; }
+#win-ctl svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 13.5px; letter-spacing: -.01em; }
 .brand img { width: 22px; height: 22px; }
 .next-pill {

@@ -2,10 +2,11 @@
 
 Lembreme includes the following third-party material.
 
-## Electron
+## Tauri and Rust crates
 
-The installer bundles Electron (MIT) and Chromium. Their licenses are shipped next to the
-executable as `LICENSE.electron.txt` and `LICENSES.chromium.html`.
+The executable is built with Tauri (MIT or Apache-2.0, https://tauri.app) and other Rust crates
+under MIT, Apache-2.0 or similar permissive licenses (see `src-tauri/Cargo.lock`). The window
+content is rendered by Microsoft Edge WebView2, which is part of Windows and is not bundled.
 
 ## Geist and Geist Mono fonts
 
